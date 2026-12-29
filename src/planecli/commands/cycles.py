@@ -7,6 +7,7 @@ from typing import Annotated
 import cyclopts
 from cyclopts import Parameter
 from plane.errors import PlaneError
+from rich.markup import escape
 
 from planecli.api.async_sdk import paginate_all_async, run_sdk
 from planecli.api.client import get_client, get_workspace, handle_api_error
@@ -278,7 +279,7 @@ async def delete(
     except PlaneError as e:
         raise handle_api_error(e)
 
-    console.print(f"[green]Cycle '{cycle_name}' deleted.[/]")
+    console.print(f"[green]Cycle '{escape(cycle_name)}' deleted.[/]")
 
 
 @cycle_app.command(name="add-item")
@@ -322,7 +323,9 @@ async def add_item(
     except PlaneError as e:
         raise handle_api_error(e)
 
-    console.print(f"[green]Work item added to cycle '{cyc_data.get('name', cycle_id)}'.[/]")
+    console.print(
+        f"[green]Work item added to cycle '{escape(str(cyc_data.get('name', cycle_id)))}'.[/]"
+    )
 
 
 @cycle_app.command(name="remove-item")
@@ -366,7 +369,9 @@ async def remove_item(
     except PlaneError as e:
         raise handle_api_error(e)
 
-    console.print(f"[green]Work item removed from cycle '{cyc_data.get('name', cycle_id)}'.[/]")
+    console.print(
+        f"[green]Work item removed from cycle '{escape(str(cyc_data.get('name', cycle_id)))}'.[/]"
+    )
 
 
 @cycle_app.command

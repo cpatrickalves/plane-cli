@@ -21,6 +21,7 @@ from typing import Annotated
 import cyclopts
 from cyclopts import Parameter
 from plane.errors import PlaneError
+from rich.markup import escape
 
 from planecli.api.async_sdk import paginate_all_async, run_sdk
 from planecli.api.client import get_client, get_workspace, handle_api_error
@@ -286,7 +287,7 @@ async def delete(
     except PlaneError as e:
         raise handle_api_error(e)
 
-    console.print(f"[green]Intake item {issue_id} deleted.[/]")
+    console.print(f"[green]Intake item {escape(issue_id)} deleted.[/]")
 
 
 @intake_app.command
@@ -317,7 +318,9 @@ async def enabled(
     }
     if json:
         output_single(data, INTAKE_ENABLED_FIELDS, title="Intake Status", as_json=True)
-    elif is_enabled:
-        console.print(f"[green]Intake is enabled[/] for {data['project']} (ID: {proj['id']})")
+        return
+    project_name = escape(str(data["project"]))
+    if is_enabled:
+        console.print(f"[green]Intake is enabled[/] for {project_name} (ID: {proj['id']})")
     else:
-        console.print(f"[yellow]Intake is NOT enabled[/] for {data['project']} (ID: {proj['id']})")
+        console.print(f"[yellow]Intake is NOT enabled[/] for {project_name} (ID: {proj['id']})")

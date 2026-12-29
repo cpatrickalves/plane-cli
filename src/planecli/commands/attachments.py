@@ -9,6 +9,7 @@ from typing import Annotated
 import cyclopts
 from cyclopts import Parameter
 from plane.errors import PlaneError
+from rich.markup import escape
 
 from planecli.api.async_sdk import run_sdk
 from planecli.api.client import get_client, get_workspace, handle_api_error
@@ -366,7 +367,8 @@ async def attach(
     if json:
         output_single(data, [], as_json=True)
     else:
-        console.print(f"[green]Attached {data['name']} ({data['size']} bytes) to {issue}.[/]")
+        name = escape(str(data["name"]))
+        console.print(f"[green]Attached {name} ({data['size']} bytes) to {escape(issue)}.[/]")
 
 
 @attachment_app.command(name="list", alias="ls")
