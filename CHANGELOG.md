@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Repeatable `-i/--image` on `wi create` and `wi update` uploads images and appends them to the description. Uploads use the app's description-asset endpoint and fall back to a v1 attachment when the server rejects API tokens there. All paths are checked before anything is written, and `wi update` uploads only after its other options resolved (#11)
 
 ### Fixed
+- Status messages no longer treat square brackets in names as Rich markup, so a work item, project, label, state, cycle, or module named `[x] y` is printed in full instead of losing the bracketed part or raising a markup error (#41)
 - `wi create --module` resolves the module before creating the work item, so a mistyped module name no longer leaves an item behind that a retry would duplicate
 
 ## [0.6.0] - 2026-11-06

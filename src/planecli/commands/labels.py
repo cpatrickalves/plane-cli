@@ -7,6 +7,7 @@ from typing import Annotated
 import cyclopts
 from cyclopts import Parameter
 from plane.errors import PlaneError
+from rich.markup import escape
 
 from planecli.api.async_sdk import paginate_all_async, run_sdk
 from planecli.api.client import get_client, get_workspace, handle_api_error
@@ -262,4 +263,4 @@ async def delete(
     except PlaneError as e:
         raise handle_api_error(e)
 
-    console.print(f"[green]Label '{label_name}' deleted.[/]")
+    console.print(f"[green]Label '{escape(label_name)}' deleted.[/]")
